@@ -166,9 +166,10 @@
         <DCCReference Include="JvStdCtrls.dcp"/>
         <DCCReference Include="LogAcessoGrid.pas"/>
         <DCCReference Include="DBGridExport.pas"/>
+        <DCCReference Include="UExcelService.pas"/>
+        <DCCReference Include="uFrameworkAcesso.pas"/>
         <DCCReference Include="ufrmLoginGenerico.pas">
             <Form>frmLoginGenerico</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="uControleAcessoComponent.pas"/>
         <BuildConfiguration Include="Base">

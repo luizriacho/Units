@@ -44,6 +44,8 @@ requires
 contains
   LogAcessoGrid in 'LogAcessoGrid.pas',
   DBGridExport in 'DBGridExport.pas',
+  UExcelService in 'UExcelService.pas',
+  uFrameworkAcesso in 'uFrameworkAcesso.pas',
   ufrmLoginGenerico in 'ufrmLoginGenerico.pas' {frmLoginGenerico},
   uControleAcessoComponent in 'uControleAcessoComponent.pas';
 

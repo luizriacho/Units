@@ -82,6 +82,9 @@ type
     function GetTextoPesquisa: string;
     procedure SetTextoPesquisa(const Value: string);
 
+    function GetTabStopConsultar: Boolean;
+    procedure SetTabStopConsultar(const Value: Boolean);
+
     procedure CriarControles;
     procedure AjustarVisibilidadeBotoes;
     procedure OnBtnExcelClick(Sender: TObject);
@@ -129,6 +132,9 @@ type
     property DataInicio: TDateTime read GetDataInicio write SetDataInicio;
     property DataFim: TDateTime read GetDataFim write SetDataFim;
     property TextoPesquisa: string read GetTextoPesquisa write SetTextoPesquisa;
+
+    // Propriedades de Navegação por Tab
+    property TabStopConsultar: Boolean read GetTabStopConsultar write SetTabStopConsultar default True;
 
     property TituloRelatorio: string read FTituloRelatorio write FTituloRelatorio;
     property TagExportacao: Integer read FTagExportacao write FTagExportacao default 0;
@@ -307,6 +313,20 @@ begin
   FEditPesquisa.Text := Value;
 end;
 
+function TDBGridExport.GetTabStopConsultar: Boolean;
+begin
+  if Assigned(FBtnConsultar) then
+    Result := FBtnConsultar.TabStop
+  else
+    Result := True;
+end;
+
+procedure TDBGridExport.SetTabStopConsultar(const Value: Boolean);
+begin
+  if Assigned(FBtnConsultar) then
+    FBtnConsultar.TabStop := Value;
+end;
+
 function TDBGridExport.GetTituloComPeriodo: string;
 var
   vBaseTitulo: string;
@@ -391,6 +411,7 @@ begin
   FBtnExportarExcel.Width := 110;
   FBtnExportarExcel.Height := 26;
   FBtnExportarExcel.Caption := 'Exportar Excel';
+  FBtnExportarExcel.TabStop := False;
   FBtnExportarExcel.OnClick := OnBtnExcelClick;
 
   // Botão Imprimir
@@ -400,6 +421,7 @@ begin
   FBtnImprimir.Width := 100;
   FBtnImprimir.Height := 26;
   FBtnImprimir.Caption := 'Imprimir / PDF';
+  FBtnImprimir.TabStop := False;
   FBtnImprimir.OnClick := OnBtnImprimirClick;
 
   // Botão Toggle (Minimizar / Expandir Grid)
